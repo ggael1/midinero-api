@@ -43,4 +43,10 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.CONFLICT)
                 .body(Map.of("estado", 409, "error", ex.getMessage()));
     }
+
+    @ExceptionHandler(SolicitudInvalidaException.class)
+    public ResponseEntity<Map<String, Object>> solicitudInvalida(SolicitudInvalidaException ex) {
+        return ResponseEntity.badRequest()
+                .body(Map.of("estado", 400, "error", ex.getMessage()));
+    }
 }
